@@ -1,7 +1,7 @@
 # node2vec-rs
 
 node2vec and metapath2vec graph embeddings. The
-[Rust crate](https://github.com/GregorLueg/node2vec-rs) does the work: random
+[Rust crate](https://github.com/bixverse/node2vec-rs) does the work: random
 walks in parallel, then skip-gram with negative sampling trained by lock-free
 Hogwild! SGD on the CPU. This package is a thin layer over it. Hand in an edge
 list, get vectors back.

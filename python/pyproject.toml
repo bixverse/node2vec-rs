@@ -19,8 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Documentation = "https://gregorlueg.github.io/node2vec-rs/"
-Repository = "https://github.com/GregorLueg/node2vec-rs"
+Documentation = "https://bixverse.github.io/node2vec-rs/"
+Repository = "https://github.com/bixverse/node2vec-rs"
 
 [dependency-groups]
 dev = ["maturin>=1.15,<2.0", "pytest>=8", "ruff>=0.9", "ty>=0.0.1"]

@@ -1,4 +1,4 @@
-[![CI](https://github.com/GregorLueg/node2vec-rs/actions/workflows/test.yml/badge.svg)](https://github.com/GregorLueg/node2vec-rs/actions/workflows/test.yml)
+[![CI](https://github.com/bixverse/node2vec-rs/actions/workflows/test.yml/badge.svg)](https://github.com/bixverse/node2vec-rs/actions/workflows/test.yml)
 [![Crates.io](https://img.shields.io/crates/v/node2vec-rs.svg)](https://crates.io/crates/node2vec-rs)
 [![docs.rs](https://img.shields.io/docsrs/node2vec-rs)](https://docs.rs/node2vec-rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -48,7 +48,7 @@ emb = node2vec_rs.node2vec(src, dst, dim=64, q=0.5)
 emb.vectors, emb.ids
 ```
 
-Docs are at <https://gregorlueg.github.io/node2vec-rs/>. The bindings live in
+Docs are at <https://bixverse.github.io/node2vec-rs/>. The bindings live in
 [`python/`](python/) and version separately from the crate.
 
 ## Backends
@@ -268,3 +268,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+<p align="center">
+  <a href="https://github.com/bixverse">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-dark.png">
+      <img alt="Part of bixverse" src="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-light.png" width="240">
+    </picture>
+  </a>
+</p>

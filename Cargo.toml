@@ -4,7 +4,7 @@ version = "0.5.0"
 edition = "2021"
 authors = ["Gregor Lueg <gregorlueg@me.com>"]
 license = "MIT"
-repository = "https://github.com/GregorLueg/node2vec-rs"
+repository = "https://github.com/bixverse/node2vec-rs"
 description = "A node2vec implementation in Rust via the Burn tensor framework."
 
 [dependencies]
