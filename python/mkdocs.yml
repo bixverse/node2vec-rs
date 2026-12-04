@@ -1,8 +1,8 @@
 site_name: node2vec-rs
 site_description: node2vec and metapath2vec graph embeddings, in Rust.
-site_url: https://gregorlueg.github.io/node2vec-rs/
-repo_url: https://github.com/GregorLueg/node2vec-rs
-repo_name: GregorLueg/node2vec-rs
+site_url: https://bixverse.github.io/node2vec-rs/
+repo_url: https://github.com/bixverse/node2vec-rs
+repo_name: bixverse/node2vec-rs
 edit_uri: edit/main/python/docs/
 copyright: MIT licensed
 

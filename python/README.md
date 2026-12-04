@@ -1,15 +1,15 @@
 [![PyPI](https://img.shields.io/pypi/v/node2vec-rs.svg)](https://pypi.org/project/node2vec-rs/)
-[![Docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://gregorlueg.github.io/node2vec-rs/)
-[![CI](https://github.com/GregorLueg/node2vec-rs/actions/workflows/python-test.yml/badge.svg)](https://github.com/GregorLueg/node2vec-rs/actions/workflows/python-test.yml)
+[![Docs](https://img.shields.io/badge/docs-latest-blue.svg)](https://bixverse.github.io/node2vec-rs/)
+[![CI](https://github.com/bixverse/node2vec-rs/actions/workflows/python-test.yml/badge.svg)](https://github.com/bixverse/node2vec-rs/actions/workflows/python-test.yml)
 
 # node2vec-rs
 
-Python bindings for [`node2vec-rs`](https://github.com/GregorLueg/node2vec-rs):
+Python bindings for [`node2vec-rs`](https://github.com/bixverse/node2vec-rs):
 node2vec and metapath2vec graph embeddings. The Rust crate does the work,
 parallel random walks and skip-gram trained with lock-free Hogwild! SGD on the
 CPU. This is a thin layer over it. Hand in an edge list, get vectors back.
 
-**Documentation: <https://gregorlueg.github.io/node2vec-rs/>**
+**Documentation: <https://bixverse.github.io/node2vec-rs/>**
 
 This package versions separately from the Rust crate.
 
