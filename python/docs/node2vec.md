@@ -14,16 +14,22 @@ import node2vec_rs
 edges = [
     (f"{side}{i}", f"{side}{j}")
     for side in "ab"
-    for i, j in itertools.combinations(range(8), 2)
+    for i, j in itertools.combinations(
+        range(8), 2
+    )
 ]
 edges.append(("a0", "b0"))
 src, dst = zip(*edges)
 
-emb = node2vec_rs.node2vec(src, dst, dim=16, walk_length=20, n_threads=1)
+emb = node2vec_rs.node2vec(
+    src, dst, dim=16, walk_length=20, n_threads=1
+)
 
 side = np.array([i[0] for i in emb.ids])
-sim = emb.vectors @ emb.vectors.T  # cosine, rows are unit length
-sim[side[:, None] == side[None, :]].mean(), sim[side[:, None] != side[None, :]].mean()
+# cosine, rows are unit length
+sim = emb.vectors @ emb.vectors.T
+same = side[:, None] == side[None, :]
+sim[same].mean(), sim[~same].mean()
 ```
 
 ## The graph
@@ -43,14 +49,15 @@ The walk is biased by where it just came from.
 | `p` (return) | Walk keeps doubling back, stays local | Walk rarely returns |
 | `q` (in-out) | Walk heads outwards, DFS-like, picks up communities | Walk hugs the start, BFS-like, picks up structural roles |
 
-`p = q = 1` is a plain weighted random walk, i.e. DeepWalk.
+`p = q = 1.0` is a plain weighted random walk, i.e. DeepWalk.
 
 ## Memory
 
 The second-order transition table is keyed on `(previous, current)` node pairs,
 so it grows with the sum of squared degrees. A few hubs with tens of thousands
-of neighbours each get painful fast. If that bites, metapath2vec walks are
-first-order and stay linear in the edge count.
+of neighbours each get painful fast. If that bites, call `metapath2vec` with
+every node typed `n` and `metapath="n-n-n"`. You lose `p` and `q`, but the walk
+memory stays linear in the edge count.
 
 ## Defaults
 
@@ -73,14 +80,16 @@ reproducible at any thread count.
 epoch:
 
 ```text
-Built graph with 16 nodes and 56 edges in 0.00s
+Built graph with 16 nodes and 57 edges in 0.00s
 Generated 160 walks in 0.00s
-Training on 160 random walks (12_800 tokens per epoch, 38_400 total)
-  Epoch 1/3
-  Epoch 2/3
-  Epoch 3/3
+Training on 160 random walks (3_200 tokens per epoch, 16_000 total)
+  Epoch 1/5
+  Epoch 2/5
+  Epoch 3/5
+  Epoch 4/5
+  Epoch 5/5
 
-Training complete in 0.00s (11679425 tokens/sec)
+Training complete in 0.00s (14738353 tokens/sec)
 ```
 
 In a terminal the walks and the training get live progress bars on top.

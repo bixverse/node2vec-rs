@@ -16,7 +16,9 @@ import node2vec_rs
 src = ["a", "a", "b", "c", "c"]
 dst = ["b", "c", "c", "d", "e"]
 
-emb = node2vec_rs.node2vec(src, dst, dim=16, walk_length=20)
+emb = node2vec_rs.node2vec(
+    src, dst, dim=16, walk_length=20
+)
 emb.vectors  # (5, 16) float32
 emb.ids  # array(['a', 'b', 'c', 'd', 'e'])
 ```
@@ -28,7 +30,9 @@ emb = node2vec_rs.metapath2vec(
     src=["g1", "g2", "g3"],
     dst=["p1", "p1", "p2"],
     node_ids=["g1", "g2", "g3", "p1", "p2"],
-    node_types=["gene", "gene", "gene", "pathway", "pathway"],
+    node_types=(
+        ["gene"] * 3 + ["pathway"] * 2
+    ),
     metapath="gene-pathway-gene",
 )
 emb.vectors, emb.ids, emb.types, emb.walk_stats
@@ -47,7 +51,9 @@ polars frame, a networkx graph or a CSV are one line away:
 
 ```python
 # polars
-emb = node2vec_rs.node2vec(df["from"], df["to"], df["weight"])
+emb = node2vec_rs.node2vec(
+    df["from"], df["to"], df["weight"]
+)
 
 # networkx
 src, dst = zip(*G.edges())

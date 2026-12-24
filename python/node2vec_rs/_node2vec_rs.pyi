@@ -8,7 +8,8 @@ import numpy as np
 
 __version__: str
 
-class Node2VecError(ValueError): ...
+class Node2VecError(ValueError):
+    """Raised when the core rejects its input, e.g. a bad metapath."""
 
 def run_node2vec(
     src: np.ndarray,
