@@ -32,11 +32,13 @@ pub fn compute_transition_prob(
         .iter()
         .map(|(node, edges)| (*node, edges.iter().map(|(n, _)| *n).collect()))
         .collect();
+    let neighbours_set = &neighbours_set;
 
+    // one entry per traversable edge prev -> curr, not its reverse
     adjacency
         .par_iter()
-        .flat_map(|(curr_node, curr_edges)| {
-            curr_edges.par_iter().filter_map(|(prev_node, _)| {
+        .flat_map(|(prev_node, prev_edges)| {
+            prev_edges.par_iter().filter_map(move |(curr_node, _)| {
                 adjacency.get(curr_node).map(|next_edges| {
                     let mut probs = Vec::new();
                     let mut total = 0_f32;
@@ -290,6 +292,16 @@ mod graph_tests {
         let g = Node2VecGraph::from_edges(&[(0, 1, 1.0), (1, 2, 1.0)], true, 1.0, 1.0);
         assert!(!g.adjacency.contains_key(&2));
         assert_eq!(g.adjacency[&1], vec![(2, 1.0)]);
+    }
+
+    #[test]
+    fn test_directed_walks_follow_one_way_edges() {
+        let g = Node2VecGraph::from_edges(&[(0, 1, 1.0), (1, 2, 1.0), (2, 0, 1.0)], true, 1.0, 1.0);
+
+        for walk in g.generate_walks(2, 10, 42, false) {
+            assert_eq!(walk.len(), 10);
+            assert!(walk.windows(2).all(|w| w[1] == (w[0] + 1) % 3));
+        }
     }
 
     #[test]

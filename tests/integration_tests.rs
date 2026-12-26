@@ -584,3 +584,22 @@ fn test_het_end_to_end_metapath2vec() {
     assert!(trained.iter().any(|v| v.abs() > 1e-6));
     assert!(trained.iter().all(|v| v.is_finite()));
 }
+
+#[test]
+fn test_cli_directed_with_sink_as_highest_id() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("edges.csv");
+    std::fs::write(&input, "from,to\n0,1\n").unwrap();
+
+    let status = std::process::Command::new(env!("CARGO_BIN_EXE_node2vec"))
+        .args(["--backend", "cpu", "--directed", "--input"])
+        .arg(&input)
+        .arg("--output")
+        .arg(dir.path())
+        .status()
+        .unwrap();
+
+    assert!(status.success());
+    let embeddings = std::fs::read_to_string(dir.path().join("embeddings.csv")).unwrap();
+    assert_eq!(embeddings.lines().count(), 2); // one row per id, 0 and 1
+}
