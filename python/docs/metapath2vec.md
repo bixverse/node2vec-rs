@@ -3,7 +3,7 @@
 metapath2vec is node2vec for typed graphs. The walk follows a schema over node
 types, say `gene-pathway-gene`, so a gene only ever steps to a pathway and a
 pathway only ever steps back to a gene. Two genes end up close when they share
-pathways, not because some hub happens to sit next to both.
+pathways. Edges to types outside the schema never get walked.
 
 ```python
 import node2vec_rs
@@ -11,7 +11,7 @@ import node2vec_rs
 emb = node2vec_rs.metapath2vec(
     src=["g0", "g1", "g2", "g3", "g4", "g5"],
     dst=["pA", "pA", "pA", "pB", "pB", "pB"],
-    node_ids=["g0", "g1", "g2", "g3", "g4", "g5", "pA", "pB"],
+    node_ids=[f"g{i}" for i in range(6)] + ["pA", "pB"],
     node_types=["gene"] * 6 + ["pathway"] * 2,
     metapath="gene-pathway-gene",
     dim=16,
@@ -38,8 +38,9 @@ Type names joined by hyphens, closing on the type it started on:
 - `author-paper-venue-paper-author`
 - `drug-target-disease-target-drug`
 
-The closing type makes the schema cycle, and `walk_length` is rounded up to a
-whole number of cycles. Walks start only on nodes of the first type, so
+The closing type makes the schema cycle, and `walk_length` is rounded up so a
+walk ends on a full cycle (80 becomes 81 for `gene-pathway-gene`). Walks start
+only on nodes of the first type, so
 `walks_per_node` means walks per node of that type. Type names can't contain a
 hyphen.
 
@@ -54,8 +55,9 @@ from the paper (Dong, Chawla and Swami, KDD 2017).
 
 ## Check `walk_stats`
 
-A wrong schema still produces vectors. They're just garbage. `walk_stats` is
-the only warning you get:
+A schema that barely fits the graph still hands you vectors, just not useful
+ones. Typos and total dead ends raise; for anything in between, check
+`walk_stats`:
 
 | Key | Meaning |
 |---|---|

@@ -66,7 +66,7 @@ Integration tests in `tests/integration_tests.rs`, fixtures in `tests/data/` (`k
 
 - `python/src/`: the PyO3 crate `node2vec-rs-py`, lib `_node2vec_rs`. It builds the core with `cpu` only, no Burn.
 - `python/node2vec_rs/`: the Python package. `node2vec`, `metapath2vec` and the `Embedding` record in `_api.py`, `_node2vec_rs.pyi` stubs.
-- `python/tests/`: pytest suite. `python/docs/` is the mkdocs site.
+- `python/tests/`: pytest suite. `python/docs/` is the Zensical site.
 - Versioned independently of the core crate, so a Python-only fix does not force a crates.io release.
 - Python 3.10 or newer. Runtime dependencies are numpy and beartype.
 
@@ -77,7 +77,7 @@ uv run maturin develop --release           # build the extension into the venv
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 uv run ty check
-uv sync --group docs && uv run mkdocs build   # after maturin develop
+uv sync --group docs && uv run zensical build   # after maturin develop
 ```
 
 ## Style guides

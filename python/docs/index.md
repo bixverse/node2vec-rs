@@ -28,7 +28,7 @@ emb = node2vec_rs.metapath2vec(
     src=["g1", "g2", "g3"],
     dst=["p1", "p1", "p2"],
     node_ids=["g1", "g2", "g3", "p1", "p2"],
-    node_types=["gene", "gene", "gene", "pathway", "pathway"],
+    node_types=(["gene"] * 3 + ["pathway"] * 2),
     metapath="gene-pathway-gene",
 )
 emb.vectors, emb.ids, emb.types, emb.walk_stats
