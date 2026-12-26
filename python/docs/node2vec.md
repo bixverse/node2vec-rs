@@ -14,16 +14,12 @@ import node2vec_rs
 edges = [
     (f"{side}{i}", f"{side}{j}")
     for side in "ab"
-    for i, j in itertools.combinations(
-        range(8), 2
-    )
+    for i, j in itertools.combinations(range(8), 2)
 ]
 edges.append(("a0", "b0"))
 src, dst = zip(*edges)
 
-emb = node2vec_rs.node2vec(
-    src, dst, dim=16, walk_length=20, n_threads=1
-)
+emb = node2vec_rs.node2vec(src, dst, dim=16, walk_length=20, n_threads=1)
 
 side = np.array([i[0] for i in emb.ids])
 # cosine, rows are unit length
