@@ -60,5 +60,5 @@ emb = node2vec_rs.node2vec(src, dst)
 [metapath2vec](metapath2vec.md) covers schemas, metapath2vec++ and the walk
 statistics. The [API reference](api.md) has every argument.
 
-This package versions separately from the Rust crate. Python 0.1.0 wraps
-`node2vec-rs` 0.5.0.
+This package versions separately from the Rust crate. Python 0.1.1 wraps
+`node2vec-rs` 0.5.1.

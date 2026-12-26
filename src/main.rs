@@ -152,7 +152,10 @@ fn main() {
         None => {
             let graph =
                 read_graph(&args.input, args.directed, args.p, args.q).unwrap_or_else(|e| fail(e));
-            let vocab_size = (graph.adjacency.keys().max().copied().unwrap_or(0) + 1) as usize;
+            // a directed sink is only ever a target, so look at both ends
+            let ids = graph.adjacency.iter();
+            let ids = ids.flat_map(|(n, edges)| edges.iter().map(|(m, _)| m).chain([n]));
+            let vocab_size = ids.max().map_or(1, |&m| m as usize + 1);
             let walks = graph.generate_walks(args.walks_per_node, args.walk_length, seed, true);
             (walks, vocab_size, None)
         }

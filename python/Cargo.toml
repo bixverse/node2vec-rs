@@ -2,7 +2,7 @@
 # Versioned independently of `node2vec-rs`, so a Python-only fix does not force
 # a crates.io release of an unchanged core.
 name = "node2vec-rs-py"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 authors = ["Gregor Lueg <gregorlueg@me.com>"]
 license = "MIT"

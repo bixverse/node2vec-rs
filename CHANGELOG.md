@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.1]
+
+Python package 0.1.1.
+
+### Fixed
+
+- With `directed`, walks stopped after one step unless the edge also ran back,
+  because the transition table was keyed on reverse edges.
+- The command line no longer crashes with `--directed` when the highest node ID
+  has no outgoing edge.
+
 ## [0.5.0]
 
 ### Added
