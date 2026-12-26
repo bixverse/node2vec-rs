@@ -115,7 +115,7 @@ def node2vec(
         epochs: Passes over the walks.
         neg: Negative samples per positive pair.
         lr: Initial learning rate, decayed linearly towards zero.
-        sample: Subsampling threshold for frequent nodes. 0 disables it.
+        sample: Subsampling threshold for frequent nodes. 0.0 disables it.
         normalise: L2-normalise every output vector.
         seed: Random seed.
         n_threads: Threads for this call. None uses every core.
@@ -219,7 +219,7 @@ def metapath2vec(
         epochs: Passes over the walks.
         neg: Negative samples per positive pair.
         lr: Initial learning rate, decayed linearly towards zero.
-        sample: Subsampling threshold for frequent nodes. 0 disables it.
+        sample: Subsampling threshold for frequent nodes. 0.0 disables it.
         normalise: L2-normalise every output vector.
         seed: Random seed.
         n_threads: Threads for this call. None uses every core.
@@ -234,8 +234,8 @@ def metapath2vec(
     Raises:
         ValueError: On mismatched or duplicate ids, an edge naming an unknown
             node, or an out-of-range parameter.
-        Node2VecError: If the core rejects the metapath or no node carries its
-            starting type. Subclasses ValueError.
+        Node2VecError: If the core rejects the metapath, e.g. an unknown type,
+            or every walk dead-ends on the first hop. Subclasses ValueError.
     """
     src_a, dst_a = _edge_arrays(src, dst)
     weight_a = _weights(weight, src_a.size)
